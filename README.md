@@ -1,33 +1,63 @@
-# Task Manager API
+# Task Manager
 
-A simple backend project for managing users and tasks.
+A simple Task Manager REST API built with Python and FastAPI.
 
 ## Technologies
-- Python
+
+- Python 3.11
 - FastAPI
-- Uvicorn
+- PostgreSQL
+- Redis
+- SQLAlchemy
 - Docker
+
+## Features
+
+- Create and list users
+- Create and list tasks
+- Mark tasks as completed
+- Persistent data storage with PostgreSQL
+- Temporary caching with Redis
+- Cache invalidation after data changes
+
+## Storage Architecture
+
+PostgreSQL is the primary database
+for storing users and tasks.
+
+Redis is used as a temporary cache
+to improve response time and reduce
+repeated database queries.
+
+For more information, see:
+
+STORAGE_ARCHITECTURE.md
+
+## Run with Docker Compose
+
+```bash
+docker compose up --build
+```
+
+API address:
+
+http://localhost:8000
+
+API documentation:
+
+http://localhost:8000/docs
 
 ## API Endpoints
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | / | Home |
-| GET | /users | Get all users |
-| POST | /users | Create a user |
-| GET | /tasks | Get all tasks |
-| POST | /tasks | Create a task |
+| GET | / | API status |
+| GET | /users | List users |
+| POST | /users?name=Ali | Create user |
+| GET | /tasks | List tasks |
+| POST | /tasks?title=Study | Create task |
+| PATCH | /tasks/1/complete | Complete task |
 
-## Run with Docker
+## Author
 
-Build the image:
-
-docker build -t taskmanager .
-
-Run the container:
-
-docker run -p 8000:8000 taskmanager
-
-Open:
-
-http://localhost:8000/docs
+Hossein Golmohammadi
